@@ -19,13 +19,18 @@ int main(int argc, char** argv)
       return 1;
    }
 
+   ifstream fin(argv[2]); // file to encrypt
+   if (!fin) {
+      cerr << "Could not open input file '" << argv[2] << "'.\n";
+      return 1;
+   }
+
    for(int i = 0; i < INT_MAX/2; i = i + 200){
       cout << "\r" << (static_cast<double>(i) / INT_MAX) * 200 << "%" << flush;
    }
    cout << endl;
 
    ifstream keyIn(argv[1]); // file containing keys
-   ifstream fin(argv[2]); // file to encrypt
    ofstream fout(argv[3]); // output file
 
    string key1str;
@@ -46,3 +51,4 @@ int main(int argc, char** argv)
 
 
 // Should the encrypt.cpp and decrypt.cpp files be identical?
+// no 

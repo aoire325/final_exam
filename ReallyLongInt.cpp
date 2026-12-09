@@ -376,7 +376,7 @@ ReallyLongInt ReallyLongInt::sub(const ReallyLongInt& other) const
 
 ReallyLongInt operator-(const ReallyLongInt& x, const ReallyLongInt& y)
 {
-   return x.add(y);
+   return x.sub(y);
 }
 
 ReallyLongInt& ReallyLongInt::operator-=(const ReallyLongInt& other)
