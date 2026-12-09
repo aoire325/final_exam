@@ -7,29 +7,23 @@
 template<class X>
 bool isPrime(const X& x)
 {
-   if(x < 2)
-   {
+   if (x < 2) {
       return false;
    }
-   else if(x == 2)
-   {
+   if (x == 2) {
       return true;
    }
-   else
-   {
-      if(x % 2 == 0)
-      {
-      for(X i = 5; i * i <= x; i+=2)
-      {
-	 if(x%i == 0)
-	 {
-	    return false;
-	 }
+   if (x % 2 == 0) {
+      return false;
+   }
+
+   for (X divisor = 3; divisor <= x / divisor; divisor += 2) {
+      if (x % divisor == 0) {
+         return false;
       }
-      return true;
    }
-   }
-   return false;
+
+   return true;
 }
 
 template<class X>

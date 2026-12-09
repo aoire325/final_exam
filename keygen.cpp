@@ -85,6 +85,8 @@ int main(int argc, char** argv)
    // print absolute path of publicOut / argv[1] file
    char *absPathPUB = realpath(argv[1], NULL);
    cout << "Wrote public key to '" << absPathPUB << "'" <<endl;
+   std::free(absPathPUB);
    char *absPathPRI = realpath(argv[2], NULL);
    cout << "Wrote private keys to '" << absPathPRI << "'" << endl;
+   std::free(absPathPRI);
 }

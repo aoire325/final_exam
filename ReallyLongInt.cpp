@@ -224,17 +224,17 @@ ReallyLongInt ReallyLongInt::absSub(const ReallyLongInt& other) const
       newNeg = true;
    }
 
-   char borrow = 0;
+   int borrow = 0;
    for(unsigned place = 1; place <= newSize; place++)
    {
-      char sub = -borrow;
+      int sub = -borrow;
       if(place <= topSize)
       {
-	 sub += top[topSize - place];
+	 sub += static_cast<int>(top[topSize - place]);
       }   
       if(place <= bottomSize)
       {
-	 sub -= bottom[bottomSize - place];
+	 sub -= static_cast<int>(bottom[bottomSize - place]);
       }
 
       if(sub < 0)
@@ -345,7 +345,7 @@ ReallyLongInt ReallyLongInt::add(const ReallyLongInt& other) const
 
 ReallyLongInt operator+(const ReallyLongInt& x, const ReallyLongInt& y)
 {
-   return x.mult(y);
+   return x.add(y);
 }
 
 ReallyLongInt& ReallyLongInt::operator+=(const ReallyLongInt& other)
